@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apple Gift Card Balance.</title>
+
+    <style>
+       /* RESULT PAGE STYLING */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    background: #ffffff;
+    color: #000000;
+    font-family: -apple-system, BlinkMacSystemFont,
+        "SF Pro Display", "SF Pro Text",
+        "Helvetica Neue", Arial, sans-serif;
+    text-align: center;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* NAVIGATION */
+
+.navbar {
+    width: 100%;
+    min-height: 90px;
+    padding: 15px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #d2d2d7;
+}
+
+.brand {
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: -0.6px;
+}
+
+.buy-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #4285ed;
+    color: white;
+    text-decoration: none;
+    padding: 13px 27px;
+    border-radius: 30px;
+    font-size: 18px;
+}
+
+/* DEMO LABEL */
+
+.demo-label {
+    margin: 22px auto 0;
+    padding: 0 15px;
+    color: #777;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+/* MAIN CONTENT */
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 65px auto 0;
+    padding: 0 25px;
+}
+
+/* MAIN HEADING */
+
+h1 {
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+    margin-bottom: 75px;
+}
+
+/* BALANCE HEADING */
+
+h2 {
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: -0.7px;
+    margin-bottom: 40px;
+}
+
+/* BALANCE AMOUNT */
+
+.balance {
+    font-size: 56px;
+    font-weight: 750;
+    letter-spacing: -1.5px;
+    line-height: 1.1;
+    margin-bottom: 18px;
+}
+
+/* CARD ENDING */
+
+.ending {
+    font-size: 23px;
+    font-weight: 400;
+    color: #86868b;
+    margin-bottom: 25px;
+}
+
+/* INFORMATION MESSAGE */
+
+.message {
+    max-width: 900px;
+    margin: 25px auto 40px;
+    font-size: 23px;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: -0.3px;
+}
+
+/* CHECK ANOTHER LINK */
+
+.another {
+    display: inline-block;
+    color: #4785ed;
+    font-size: 35px;
+    font-weight: 400;
+    text-decoration: none;
+    margin-bottom: 100px;
+}
+
+.another:hover {
+    text-decoration: underline;
+}
+
+/* GIFT CARD IMAGE */
+
+.gift-card-image {
+    width: 100%;
+    max-width: 600px;
+    margin: 20px auto 60px;
+    padding: 0 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.gift-card-image img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+ 
+/* BEAST HEADER */
+
+.beast-header {
+    width: 100%;
+    background: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #000;
+}
+
+/* TOP NAVIGATION */
+
+.beast-top-nav {
+    height: 105px;
+    padding: 0 4.5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.beast-logo img {
+   width: 55px;
+   height: 55px;
+   object-fit: contain;
+   display: block;
+}
+
+.nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 65px;
+}
+
+.nav-icons a,
+.menu-toggle {
+    color: #737782;
+    font-size: 30px;
+    text-decoration: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* PRODUCT NAVIGATION */
+
+.beast-product-nav {
+    min-height: 90px;
+    padding: 0 4.5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #a1a1a1;
+}
+
+.beast-product-nav h1 {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin: 0;
+}
+
+.product-actions {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.dropdown-btn {
+    background: none;
+    border: none;
+    color: #737782;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+.buy-btn {
+    background: #3980f4;
+    color: white;
+    text-decoration: none;
+    padding: 17px 43px;
+    border-radius: 40px;
+    font-size: 20px;
+    font-weight: 400;
+    transition: background .2s ease;
+}
+
+.buy-btn:hover {
+    background: #1768dc;
+}
+
+/* TABLET */
+
+@media (max-width: 768px) {
+
+    .beast-top-nav {
+        height: 100px;
+        padding: 0 5%;
+    }
+
+    .nav-icons {
+        gap: 35px;
+    }
+
+    .nav-icons a,
+    .menu-toggle {
+        font-size: 27px;
+    }
+
+    .beast-product-nav {
+        min-height: 85px;
+        padding: 0 5%;
+    }
+
+    .beast-product-nav h1 {
+        font-size: 27px;
+    }
+
+    .product-actions {
+        gap: 25px;
+    }
+
+    .buy-btn {
+        padding: 15px 35px;
+        font-size: 19px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+
+    .beast-top-nav {
+        height: 95px;
+        padding: 0 5%;
+    }
+
+    .beast-logo {
+        font-size: 43px;
+    }
+
+    .nav-icons {
+        gap: 27px;
+    }
+
+    .nav-icons a,
+    .menu-toggle {
+        font-size: 25px;
+    }
+
+    .beast-product-nav {
+        min-height: 85px;
+        padding: 0 5%;
+    }
+
+    .beast-product-nav h1 {
+        font-size: 23px;
+        letter-spacing: -.8px;
+    }
+
+    .product-actions {
+        gap: 17px;
+    }
+
+    .dropdown-btn {
+        font-size: 22px;
+    }
+
+    .buy-btn {
+        padding: 13px 27px;
+        font-size: 17px;
+    }
+}
+
+/* SMALL PHONES */
+
+@media (max-width: 360px) {
+
+    .nav-icons {
+        gap: 18px;
+    }
+
+    .beast-product-nav h1 {
+        font-size: 20px;
+    }
+
+    .buy-btn {
+        padding: 12px 22px;
+    }
+}
+
+.code-inputs {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+}
+
+.code-box {
+    width: 25%;
+    min-width: 0;
+    height: 55px;
+    border: 1px solid #d2d2d7;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 600;
+    outline: none;
+    text-transform: uppercase;
+}
+
+.code-box:focus {
+    border-color: #0071e3;
+}
+
+/* RESPONSIVE BEAST NAVBAR */
+
+/* Large screens */
+@media (min-width: 1024px) {
+    .beast-top-nav {
+        height: 110px;
+    }
+
+    .beast-product-nav {
+        min-height: 100px;
+    }
+
+    .beast-product-nav h1 {
+        font-size: 34px;
+        white-space: nowrap;
+    }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+    .beast-top-nav {
+        height: 95px;
+        padding: 0 5%;
+    }
+
+    .nav-icons {
+        gap: 32px;
+    }
+
+    .beast-product-nav {
+        min-height: 85px;
+        padding: 0 5%;
+        gap: 12px;
+    }
+
+    .beast-product-nav h1 {
+        font-size: 25px;
+        white-space: nowrap;
+        letter-spacing: -0.8px;
+    }
+
+    .product-actions {
+        gap: 20px;
+        flex-shrink: 0;
+    }
+}
+
+/* Mobile phones */
+@media (max-width: 600px) {
+    .beast-top-nav {
+        height: 75px;
+        padding: 0 5%;
+    }
+
+    .beast-logo img {
+        width: 48px;
+        height: 48px;
+    }
+
+    .nav-icons {
+        gap: 25px;
+    }
+
+    .nav-icons a,
+    .menu-toggle {
+        font-size: 25px;
+    }
+
+    .beast-product-nav {
+        min-height: 50px;
+        padding: 0 5%;
+        gap: 8px;
+    }
+
+    .beast-product-nav h1 {
+        font-size: 21px;
+        white-space: nowrap;
+        letter-spacing: -0.7px;
+        flex-shrink: 1;
+        min-width: 0;
+    }
+
+    .product-actions {
+        gap: 14px;
+        flex-shrink: 0;
+    }
+
+    .dropdown-btn {
+        font-size: 21px;
+    }
+
+    .buy-btn {
+        padding: 13px 26px;
+        font-size: 17px;
+    }
+}
+
+/* Small phones */
+@media (max-width: 380px) {
+    .nav-icons {
+        gap: 19px;
+    }
+
+    .beast-product-nav h1 {
+        font-size: 18px;
+    }
+
+    .product-actions {
+        gap: 10px;
+    }
+
+    .buy-btn {
+        padding: 12px 20px;
+        font-size: 16px;
+    }
+}
+
+/* Extra small phones */
+@media (max-width: 340px) {
+    .beast-product-nav h1 {
+        font-size: 16px;
+    }
+
+    .nav-icons {
+        gap: 14px;
+    }
+
+    .buy-btn {
+        padding: 11px 16px;
+    }
+}
+
+.beast-header {
+    position: sticky;
+    top: 0;
+    /* left: 0; */
+    width: 100%;
+    z-index: 9999;
+    background: #fff;
+    
+}
+
+.nav-icons a,
+.menu-toggle {
+    font-size: 20px;
+}
+
+.dropdown-btn {
+    font-size: 17px;
+}
+
+/* LARGE TABLETS */
+
+@media screen and (max-width: 1024px) {
+
+    .container {
+        max-width: 900px;
+        margin-top: 60px;
+    }
+
+    h1 {
+        font-size: 46px;
+    }
+
+    h2 {
+        font-size: 31px;
+    }
+
+    .balance {
+        font-size: 53px;
+    }
+
+    .another {
+        font-size: 31px;
+    }
+
+    .gift-card-image {
+        max-width: 550px;
+    }
+}
+
+/* TABLETS */
+
+@media screen and (max-width: 768px) {
+
+    .navbar {
+        min-height: 80px;
+        padding: 12px 25px;
+    }
+
+    .brand {
+        font-size: 24px;
+    }
+
+    .container {
+        margin-top: 55px;
+        padding: 0 22px;
+    }
+
+    h1 {
+        font-size: 42px;
+        margin-bottom: 65px;
+    }
+
+    h2 {
+        font-size: 30px;
+        margin-bottom: 35px;
+    }
+
+    .balance {
+        font-size: 51px;
+    }
+
+    .ending {
+        font-size: 21px;
+    }
+
+    .message {
+        font-size: 21px;
+    }
+
+    .another {
+        font-size: 29px;
+        margin-bottom: 80px;
+    }
+
+    .gift-card-image {
+        max-width: 500px;
+    }
+}
+
+/* MOBILE PHONES */
+
+@media screen and (max-width: 600px) {
+
+    .navbar {
+        min-height: 75px;
+        padding: 12px 20px;
+    }
+
+    .brand {
+        font-size: 21px;
+    }
+
+    .buy-button {
+        padding: 11px 22px;
+        font-size: 16px;
+    }
+
+    .container {
+        margin-top: 65px;
+        padding: 0 20px;
+    }
+
+    h1 {
+        font-size: 38px;
+        line-height: 1.2;
+        letter-spacing: -1px;
+        margin-bottom: 70px;
+    }
+
+    h2 {
+        font-size: 29px;
+        margin-bottom: 38px;
+    }
+
+    .balance {
+        font-size: 49px;
+    }
+
+    .ending {
+        font-size: 21px;
+        margin-bottom: 23px;
+    }
+
+    .message {
+        font-size: 19px;
+        line-height: 1.5;
+        margin: 25px auto 38px;
+    }
+
+    .another {
+        font-size: 25px;
+        line-height: 1.3;
+        margin-bottom: 75px;
+    }
+
+    .gift-card-image {
+        width: 100%;
+        max-width: 100%;
+        padding: 0 5px;
+        margin: 25px auto 45px;
+    }
+}
+
+/* SMALL MOBILE PHONES */
+
+@media screen and (max-width: 380px) {
+
+    .navbar {
+        padding: 10px 15px;
+    }
+
+    .brand {
+        font-size: 19px;
+    }
+
+    .buy-button {
+        padding: 10px 18px;
+        font-size: 15px;
+    }
+
+    .container {
+        padding: 0 15px;
+    }
+
+    h1 {
+        font-size: 33px;
+    }
+
+    h2 {
+        font-size: 25px;
+    }
+
+    .balance {
+        font-size: 44px;
+    }
+
+    .ending {
+        font-size: 18px;
+    }
+
+    .message {
+        font-size: 17px;
+    }
+
+    .another {
+        font-size: 22px;
+    }
+
+    .gift-card-image {
+        padding: 0;
+    }
+}
+
+/* VERY SMALL SCREENS */
+
+@media screen and (max-width: 320px) {
+
+    .brand {
+        font-size: 17px;
+    }
+
+    h1 {
+        font-size: 29px;
+    }
+
+    h2 {
+        font-size: 23px;
+    }
+
+    .balance {
+        font-size: 40px;
+    }
+
+    .message {
+        font-size: 16px;
+    }
+
+    .another {
+        font-size: 20px;
+    }
+}
+    </style>
+</head>
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+<body>
+
+    <header class="beast-header">
+
+    <!-- Top Navigation -->
+    <nav class="beast-top-nav">
+
+        <a href="#" class="beast-logo"> <img src="apple-logo-svgrepo-com.svg" alt="">
+        </a>
+
+        <div class="nav-icons">
+            <a href="#" aria-label="Search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </a>
+
+            <a href="#" aria-label="Shopping bag">
+                <i class="fa-solid fa-bag-shopping"></i>
+            </a>
+
+            <button class="menu-toggle" aria-label="Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+    </nav>
+
+    <!-- Product Navigation -->
+    <div class="beast-product-nav">
+
+        <h1>Apple Gift Card</h1>
+
+        <div class="product-actions">
+
+            <button class="dropdown-btn" aria-label="More options">
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
+
+            <a href="#" class="buy-btn">Buy</a>
+
+        </div>
+
+    </div>
+
+</header>
+
+    <!-- <p class="demo-label">SIMULATED RESULT — NOT AN ACTUAL BALANCE CHECK</p> -->
+
+    <main class="container">
+
+        <h1>Check Your AppleGift Card Balance</h1>
+
+        <h2>Here's your balance:</h2>
+
+        <div class="balance">$0.00</div>
+
+        <div class="ending" id="cardEnding">
+            Gift Card ending in ••••
+        </div>
+
+        <p class="message">
+            Recently used gift cards may not reflect the updated balance on the card. Card balances will be updated once your order is ready.
+        </p>
+
+        <a href="index.html" class="another">
+            Check another gift card
+        </a>
+
+       <div class="gift-card-image">
+    <img
+        src="gift_card.jpeg"
+        alt="Gift card image"
+    >
+</div>
+
+    </main>
+
+    <script>
+        const lastFour = sessionStorage.getItem("demoLastFour");
+
+        document.getElementById("cardEnding").textContent =
+            "Gift Card ending in " + (lastFour || "••••");
+    </script>
+
+</body>
+</html>

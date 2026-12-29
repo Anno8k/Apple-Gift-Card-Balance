@@ -1,0 +1,540 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fff;
+    color: #1d1d1f;
+}
+
+.navbar {
+    height: 55px;
+    background: #f5f5f7;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8%;
+}
+/* 
+/* .logo {
+    width: 2.5rem;
+    height: 2.5rem;
+    display: block;
+    vertical-align: middle;
+    
+} */ */
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: #333;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.container {
+    max-width: 650px;
+    margin: 65px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.gift-image img {
+    width: 220px;
+    max-width: 100%;
+    border-radius: 12px;
+  margin-top: 30px;
+}
+.learn{
+    margin-top: 20px;
+}
+h1 {
+    font-size: 34px;
+    margin-bottom: 18px;
+}
+
+.description {
+    color: #1E1003;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+input,
+textarea {
+    display: block;
+    width: 100%;
+    padding: 17px;
+    border: 1px solid #d2d2d7;
+    border-radius: 10px;
+    font-size: 15px;
+    margin-bottom: 15px;
+    outline: none;
+}
+
+input:focus,
+textarea:focus {
+    border-color: #0071e3;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+button {
+    width: 100%;
+    padding: 17px;
+    border: none;
+    background: #0071e3;
+    color: white;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #005bb5;
+}
+
+#result,
+#supportStatus {
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.help {
+    margin-top: 25px;
+    font-size: 14px;
+}
+
+.help a {
+    color: #06c;
+    text-decoration: none;
+}
+
+#support {
+    margin-top: 75px;
+    text-align: left;
+}
+
+#support h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+footer {
+    background: #f5f5f7;
+    padding: 25px;
+    text-align: center;
+    font-size: 13px;
+    color: #777;
+}
+
+@media(max-width: 600px) {
+
+    .container {
+        margin: 35px auto;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    .navbar {
+        padding: 0 5%;
+    }
+
+}
+
+.loading-spinner {
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    margin-right: 8px;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    vertical-align: middle;
+    animation: spin 0.7s linear infinite;
+}
+
+button:disabled {
+    opacity: 0.8;
+    cursor: not-allowed;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* BEAST HEADER */
+
+.beast-header {
+    width: 100%;
+    background: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #000;
+}
+
+/* TOP NAVIGATION */
+
+.beast-top-nav {
+    height: 105px;
+    padding: 0 4.5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.beast-logo img {
+   width: 55px;
+   height: 55px;
+   object-fit: contain;
+   display: block;
+}
+
+.nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 65px;
+}
+
+.nav-icons a,
+.menu-toggle {
+    color: #737782;
+    font-size: 30px;
+    text-decoration: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* PRODUCT NAVIGATION */
+
+.beast-product-nav {
+    min-height: 90px;
+    padding: 0 4.5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #a1a1a1;
+}
+
+.beast-product-nav h1 {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin: 0;
+}
+
+.product-actions {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.dropdown-btn {
+    background: none;
+    border: none;
+    color: #737782;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+.buy-btn {
+    background: #3980f4;
+    color: white;
+    text-decoration: none;
+    padding: 17px 43px;
+    border-radius: 40px;
+    font-size: 20px;
+    font-weight: 400;
+    transition: background .2s ease;
+}
+
+.buy-btn:hover {
+    background: #1768dc;
+}
+
+/* TABLET */
+
+@media (max-width: 768px) {
+
+    .beast-top-nav {
+        height: 100px;
+        padding: 0 5%;
+    }
+
+    .nav-icons {
+        gap: 35px;
+    }
+
+    .nav-icons a,
+    .menu-toggle {
+        font-size: 27px;
+    }
+
+    .beast-product-nav {
+        min-height: 85px;
+        padding: 0 5%;
+    }
+
+    .beast-product-nav h1 {
+        font-size: 27px;
+    }
+
+    .product-actions {
+        gap: 25px;
+    }
+
+    .buy-btn {
+        padding: 15px 35px;
+        font-size: 19px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+
+    .beast-top-nav {
+        height: 95px;
+        padding: 0 5%;
+    }
+
+    .beast-logo {
+        font-size: 43px;
+    }
+
+    .nav-icons {
+        gap: 27px;
+    }
+
+    .nav-icons a,
+    .menu-toggle {
+        font-size: 25px;
+    }
+
+    .beast-product-nav {
+        min-height: 85px;
+        padding: 0 5%;
+    }
+
+    .beast-product-nav h1 {
+        font-size: 23px;
+        letter-spacing: -.8px;
+    }
+
+    .product-actions {
+        gap: 17px;
+    }
+
+    .dropdown-btn {
+        font-size: 22px;
+    }
+
+    .buy-btn {
+        padding: 13px 27px;
+        font-size: 17px;
+    }
+}
+
+/* SMALL PHONES */
+
+@media (max-width: 360px) {
+
+    .nav-icons {
+        gap: 18px;
+    }
+
+    .beast-product-nav h1 {
+        font-size: 20px;
+    }
+
+    .buy-btn {
+        padding: 12px 22px;
+    }
+}
+
+.code-inputs {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+}
+
+.code-box {
+    width: 25%;
+    min-width: 0;
+    height: 55px;
+    border: 1px solid #d2d2d7;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 600;
+    outline: none;
+    text-transform: uppercase;
+}
+
+.code-box:focus {
+    border-color: #0071e3;
+}
+
+/* RESPONSIVE BEAST NAVBAR */
+
+/* Large screens */
+@media (min-width: 1024px) {
+    .beast-top-nav {
+        height: 110px;
+    }
+
+    .beast-product-nav {
+        min-height: 100px;
+    }
+
+    .beast-product-nav h1 {
+        font-size: 34px;
+        white-space: nowrap;
+    }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+    .beast-top-nav {
+        height: 95px;
+        padding: 0 5%;
+    }
+
+    .nav-icons {
+        gap: 32px;
+    }
+
+    .beast-product-nav {
+        min-height: 85px;
+        padding: 0 5%;
+        gap: 12px;
+    }
+
+    .beast-product-nav h1 {
+        font-size: 25px;
+        white-space: nowrap;
+        letter-spacing: -0.8px;
+    }
+
+    .product-actions {
+        gap: 20px;
+        flex-shrink: 0;
+    }
+}
+
+/* Mobile phones */
+@media (max-width: 600px) {
+    .beast-top-nav {
+        height: 75px;
+        padding: 0 5%;
+    }
+
+    .beast-logo img {
+        width: 48px;
+        height: 48px;
+    }
+
+    .nav-icons {
+        gap: 25px;
+    }
+
+    .nav-icons a,
+    .menu-toggle {
+        font-size: 25px;
+    }
+
+    .beast-product-nav {
+        min-height: 50px;
+        padding: 0 5%;
+        gap: 8px;
+    }
+
+    .beast-product-nav h1 {
+        font-size: 21px;
+        white-space: nowrap;
+        letter-spacing: -0.7px;
+        flex-shrink: 1;
+        min-width: 0;
+    }
+
+    .product-actions {
+        gap: 14px;
+        flex-shrink: 0;
+    }
+
+    .dropdown-btn {
+        font-size: 21px;
+    }
+
+    .buy-btn {
+        padding: 13px 26px;
+        font-size: 17px;
+    }
+}
+
+/* Small phones */
+@media (max-width: 380px) {
+    .nav-icons {
+        gap: 19px;
+    }
+
+    .beast-product-nav h1 {
+        font-size: 18px;
+    }
+
+    .product-actions {
+        gap: 10px;
+    }
+
+    .buy-btn {
+        padding: 12px 20px;
+        font-size: 16px;
+    }
+}
+
+/* Extra small phones */
+@media (max-width: 340px) {
+    .beast-product-nav h1 {
+        font-size: 16px;
+    }
+
+    .nav-icons {
+        gap: 14px;
+    }
+
+    .buy-btn {
+        padding: 11px 16px;
+    }
+}
+
+.beast-header {
+    position: sticky;
+    top: 0;
+    /* left: 0; */
+    width: 100%;
+    z-index: 9999;
+    background: #fff;
+    
+}
+
+.nav-icons a,
+.menu-toggle {
+    font-size: 20px;
+}
+
+.dropdown-btn {
+    font-size: 17px;
+}

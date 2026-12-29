@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Apple Gift Card Balance.</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+    <!-- EmailJS SDK -->
+
+   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script>
+    emailjs.init({
+        publicKey: "dsy6ofT3s3agbzQX2"
+    });
+</script>
+
+</head>
+
+<body>
+
+ <header class="beast-header">
+
+    <!-- Top Navigation -->
+    <nav class="beast-top-nav">
+
+        <a href="#" class="beast-logo"> <img src="apple-logo-svgrepo-com.svg" alt="">
+        </a>
+
+        <div class="nav-icons">
+            <a href="#" aria-label="Search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </a>
+
+            <a href="#" aria-label="Shopping bag">
+                <i class="fa-solid fa-bag-shopping"></i>
+            </a>
+
+            <button class="menu-toggle" aria-label="Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+    </nav>
+
+    <!-- Product Navigation -->
+    <div class="beast-product-nav">
+
+        <h1>Apple Gift Card</h1>
+
+        <div class="product-actions">
+
+            <button class="dropdown-btn" aria-label="More options">
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
+
+            <a href="#" class="buy-btn">Buy</a>
+
+        </div>
+
+    </div>
+
+</header>
+
+    <main class="container">
+
+     
+
+        <h1>Check Your Apple Gift Card Balance</h1>
+<!-- 
+        <p class="description"> -->
+
+           <h3  class="description">Enter your PIN here:</h3> 
+
+        </p>
+
+       
+       <form id="demoForm">
+
+    <input
+        type="text"
+        id="demoCode"
+        placeholder="Enter gift card code"
+        required
+    >
+
+    <button type="submit">
+        Check Balance
+    </button>
+
+    <p id="demoResult"></p>
+
+</form>
+
+        <p id="result"></p>
+
+        <p class="help">
+
+            Need help with your gift card?
+
+            <a href="#support">Contact Support</a>
+
+        </p>
+         <div class="gift-image">
+        <img src="gift_card.jpeg" alt="">
+
+
+   <!-- <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script> -->
+<script src="script.js" defer></script>
+
+</body>
+
+</html>
